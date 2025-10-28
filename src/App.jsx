@@ -1,35 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [tytul, setTytul] = useState('');
+  const [rodzaj, setRodzaj] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(`tytul: ${tytul}; rodzaj: ${rodzaj}`);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="container mt-3" style={{ padding: '20px' }}>
+      <form onSubmit={handleSubmit} className="mt-3">
+
+        <div className="mb-3">
+          <label htmlFor="tytulFilmu" className="form-label">Tytuł filmu</label>
+          <input
+            type="text"
+            id="tytulFilmu"
+            className="form-control"
+            value={tytul}
+            onChange={(e) => setTytul(e.target.value)}
+          />
+        </div>
+
+        <div className="mb-3">
+          <label htmlFor="rodzajFilmu" className="form-label">Rodzaj</label>
+          <select
+            id="rodzajFilmu"
+            className="form-select"
+            value={rodzaj}
+            onChange={(e) => setRodzaj(e.target.value)}
+          >
+            <option value="">-- wybierz rodzaj --</option>
+            <option value="1">Komedia</option>
+            <option value="2">Obyczajowy</option>
+            <option value="3">Sensacyjny</option>
+            <option value="4">Horror</option>
+          </select>
+        </div>
+
+        <button type="submit" className="btn btn-primary">Dodaj</button>
+      </form>
+    </div>
+  );
 }
 
-export default App
+export default App;
